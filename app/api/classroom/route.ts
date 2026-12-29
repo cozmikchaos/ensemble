@@ -8,7 +8,7 @@ import { restoreRoom, serializeRoom } from '@/lib/room-storage';
 import { submissionSchema } from '@/lib/content';
 import { normalizeImages } from '@/lib/images';
 import { analyze } from '@/lib/ai';
-import { makeReport } from '@/lib/report';
+import { makeReport, reportRoom, reportEquations } from '@/lib/report-server';
 import type { Credentials } from '@/lib/types';
 
 export const runtime='nodejs';
@@ -40,7 +40,7 @@ export async function POST(req:NextRequest){
     if(!ready())throw new Error('Online classroom setup is not complete yet.');
     if(!originAllowed(req.headers.get('origin')??undefined,req.headers.get('host')??undefined,[]))throw new Error('This request must come from the classroom website.');
     const raw=await req.text();if(Buffer.byteLength(raw)>1500000)throw new Error('Your answer is too large. Use smaller pictures.');
-    const input=z.object({event:z.enum(['create','join','resume','state','heartbeat','start','close','select','reveal','submit','award','rename','remove','analyze','report','leave','end']),data:z.unknown().optional(),credentials:credentials.nullable().optional()}).parse(JSON.parse(raw));
+    const input=z.object({event:z.enum(['create','join','resume','state','heartbeat','start','close','select','reveal','submit','award','rename','remove','analyze','report','reportData','leave','end']),data:z.unknown().optional(),credentials:credentials.nullable().optional()}).parse(JSON.parse(raw));
     const event=input.event;let c=input.credentials;const data=input.data??{};
     const ip=req.headers.get('x-vercel-forwarded-for')?.split(',')[0]||req.headers.get('x-forwarded-for')?.split(',')[0]||'local';
     if(event==='create'||event==='join')await limit(`${event}:${ip}`,event==='create'?10:150,60);
@@ -72,6 +72,11 @@ export async function POST(req:NextRequest){
       const bytes=await makeReport(initial.store.teacher(session));
       if(bytes.length>4300000)throw new Error('This PDF exceeds the hosting download limit. Remove large pictures before exporting.');
       return new Response(new Uint8Array(bytes),{headers:{...headers,'Content-Type':'application/pdf','Content-Disposition':`attachment; filename="ensemble++-${session.code}.pdf"`}});
+    }
+    if(event==='reportData'){
+      const room=reportRoom(initial.store.teacher(session));const body=JSON.stringify({ok:true,data:{room,equations:await reportEquations(room)}});
+      if(Buffer.byteLength(body)>4300000)throw new Error('This PDF exceeds the hosting download limit. Remove large pictures before exporting.');
+      return new Response(body,{headers:{...headers,'Content-Type':'application/json'}});
     }
     if(event==='end'){
       initial.store.teacher(session);

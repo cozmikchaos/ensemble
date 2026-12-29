@@ -5,3 +5,9 @@
 .answer-content{font-size:14px;line-height:1.75;overflow-wrap:anywhere;min-width:0}.answer-content p{margin:.4em 0}.answer-content strong{font-weight:700}.answer-content em{font-style:italic}.answer-content ul{list-style:disc;padding-left:1.5em}.answer-content ol{list-style:decimal;padding-left:1.5em}.answer-content li{margin:.2em 0}.answer-content h1,.answer-content h2,.answer-content h3{font-size:1.15em;font-weight:700;margin:.6em 0}.answer-content pre{white-space:pre-wrap;padding:10px;border-radius:8px;background:#f1f5f9}.answer-content code{font-family:monospace;background:#f1f5f9;border-radius:4px;padding:1px 3px}.answer-content .katex-display{overflow-x:auto;overflow-y:hidden;padding:8px 0}.answer-content table{display:block;overflow-x:auto;border-collapse:collapse}.answer-content td,.answer-content th{border:1px solid #dbe2eb;padding:6px}.answer-content blockquote{border-left:3px solid #cbd5e1;padding-left:12px}.answer-content img{height:auto}input[hidden]{display:none}
 
 .selected-answer{font-family:inherit;letter-spacing:normal;white-space:normal;font-weight:400}.selected-answer .answer-content{font-size:clamp(20px,2.2vw,28px);line-height:1.6;letter-spacing:normal;font-weight:400}
+
+/* Tight or wide tracking breaks joined and accented scripts, so only English keeps it. */
+html:not([lang=en]) *:not(.keep-spacing):not(#code){letter-spacing:normal!important}
+.katex{direction:ltr}.answer-content ul,.answer-content ol{padding-left:0;padding-inline-start:1.5em}
+/* The globe button drives Google's menu; its attribution stays visible. */
+#google-translate select{display:none}

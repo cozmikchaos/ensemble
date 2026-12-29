@@ -34,13 +34,24 @@ pnpm start
 7. **Export Class Report** works anytime, including before the first question. PDF includes class/date, names, points, submissions, selections, statistics, every student’s response for each round (including missing-response entries), formatted text, rendered equations, attached pictures, and all generated round analyses.
 8. **End session** opens a deletion warning and offers export. Nothing automatically ends a session. Ending deletes all room data and disconnects participants.
 
+## Languages
+
+Teachers and students each choose a language from the globe button, at any time. The choice is kept per browser tab. Google's website translator, loaded from `translate.google.com`, then translates the page in place. No key is needed and OpenAI is not involved.
+
+- **Responses:** students write in any language and the teacher sees responses in the teacher's language, with **Show original** on each. This includes teachers using English.
+- **Reports:** the PDF has English labels and responses exactly as students wrote them.
+- **Privacy:** Google receives the visible page text, including responses, for teachers and for students using a language other than English. Name fields, class names, and class codes are marked `notranslate`; names typed inside responses are not removed. English-language student pages do not load Google.
+- **Limits:** Google no longer offers this widget to new sites and could withdraw it. Networks that block `translate.google.com` get the English page and a notice.
+
+Google replaces text nodes that React manages. `lib/translatable` keeps live text in its own elements so updates still appear; files with visible text need its `@jsxImportSource` line. Refresh `lib/languages.ts` from the widget's menu if Google changes its list.
+
 ## Temporary data and access
 
 Classroom state is stored in Supabase until the teacher ends the session. Server restarts and deployments do not delete it. Exported PDFs download to the teacher’s device. Keep the teacher tab: its sessionStorage capability is required to regain controls. Losing that capability has no account-based recovery.
 
 This intentionally has no identity verification: anyone with a class code can initially join under an unused name. Teacher can rename or remove roster entries; removal deletes that student's responses and scoring. Never treat participation points as verified identity. Opaque random capabilities protect existing entries and teacher controls from other participants; they are session ownership tokens, not user accounts. Never share or log them. Student payloads exclude the roster and other students' answers. The anonymous response list excludes student identifiers; only the selected response exposes its name to the teacher; reports include each student’s responses for every round.
 
-Participation = submitted answers / (current roster size × questions started). Students joining late count against every question in this simple session metric. Empty denominators display 0%. PDF built-in fonts replace unsupported non-Latin characters with `?`; extend font embedding for a multilingual deployment.
+Participation = submitted answers / (current roster size × questions started). Students joining late count against every question in this simple session metric. Empty denominators display 0%. The browser builds the PDF and draws non-Latin scripts with the device's own fonts, as pictures of text; that text is not selectable. The server's own `report` event has no such fonts and prints `?` instead.
 
 ## Deployment
 
