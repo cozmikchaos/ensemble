@@ -8,7 +8,7 @@ import { submissionSchema } from './lib/content';
 import { normalizeImages } from './lib/images';
 import { originAllowed } from './lib/origins';
 import { analyze } from './lib/ai';
-import { makeReport } from './lib/report';
+import { makeReport } from './lib/report-server';
 import type { Credentials } from './lib/types';
 loadEnvConfig(process.cwd());
 const dev=process.env.NODE_ENV!=='production';

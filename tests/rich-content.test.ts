@@ -5,7 +5,7 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { PDFDocument, PDFName } from 'pdf-lib';
 import { ClassroomStore } from '../lib/rooms';
 import { normalizeImages } from '../lib/images';
-import { makeReport } from '../lib/report';
+import { makeReport } from '../lib/report-server';
 import { submissionSchema } from '../lib/content';
 test('image validation rejects unsafe or corrupt pictures',async()=>{
  assert.equal(submissionSchema.safeParse({answer:'',images:[]}).success,false);

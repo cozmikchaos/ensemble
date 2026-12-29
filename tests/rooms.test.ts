@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { ClassroomStore } from '../lib/rooms';
-import { makeReport } from '../lib/report';
+import { makeReport } from '../lib/report-server';
 import { PDFDocument } from 'pdf-lib';
 function setup(){const store=new ClassroomStore();const teacher=store.create('Biology · Period 3','teacher-1');const alice=store.join(teacher.code,'Alice Student','a-1');const bob=store.join(teacher.code,'Bob Student','b-1');return {store,teacher,alice,bob};}
 test('teacher and student snapshots keep identities out of responses',()=>{const {store,teacher,alice,bob}=setup();store.start(teacher);store.submit(alice,'Plants turn sunlight into energy.');store.submit(bob,'Plants need water.');const t=store.snapshot(teacher);assert.equal(t.students.length,2);assert.equal(t.round?.answers.length,2);assert.deepEqual(Object.keys(t.round!.answers[0]).sort(),['body','id','images','points']);const s=store.snapshot(alice);assert.deepEqual(s.students,[]);assert.deepEqual(s.round?.answers,[]);assert.equal(s.ownAnswer,'Plants turn sunlight into energy.');assert.equal(s.studentName,'Alice Student');});

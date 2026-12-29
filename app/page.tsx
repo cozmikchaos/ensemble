@@ -1,2 +1,3 @@
 import Ensemble from '@/components/ensemble';
-export default function Page(){return <Ensemble/>;}
+import { LanguageProvider } from '@/components/language';
+export default function Page(){return <LanguageProvider><Ensemble/></LanguageProvider>;}
