@@ -1,6 +1,6 @@
 # Ensemble
 
-A real-time classroom participation app built with Next.js App Router, TypeScript, Tailwind, shadcn-style Radix buttons, Supabase Realtime, OpenAI, Zod, and pdf-lib. No user accounts. Shared classroom state is stored in Supabase and commands run in Next.js server routes.
+A real-time classroom participation app built with Next.js App Router, TypeScript, Tailwind, shadcn-style Radix buttons, Supabase Realtime, Gemini, Zod, and pdf-lib. No user accounts. Shared classroom state is stored in Supabase and commands run in Next.js server routes.
 
 ## Run
 
@@ -14,7 +14,7 @@ pnpm dev
 
 Open http://localhost:3000. Choose **For Teachers**, name a class, and share its six-digit code. Students open the same URL on their devices, choose **Join a Class**, and enter their name and code. For local testing use separate browser tabs; on other devices use your computer's LAN address and allow port 3000 through your firewall.
 
-`OPENAI_API_KEY` is optional. Without it, every feature except AI works. Set it in `.env.local`, never a `NEXT_PUBLIC_` variable. The optional model defaults to `gpt-4.1-mini`. Restart after changing environment variables.
+`GEMINI_API_KEY` is optional. Without it, every feature except AI works. Set it in `.env.local`, never a `NEXT_PUBLIC_` variable. The optional model defaults to `gemini-3.5-flash-lite`. Restart after changing environment variables.
 
 ```sh
 pnpm typecheck
@@ -36,7 +36,7 @@ pnpm start
 
 ## Languages
 
-Teachers and students each choose a language from the globe button, at any time. The choice is kept per browser tab. Google's website translator, loaded from `translate.google.com`, then translates the page in place. No key is needed and OpenAI is not involved.
+Teachers and students each choose a language from the globe button, at any time. The choice is kept per browser tab. Google's website translator, loaded from `translate.google.com`, then translates the page in place. No key is needed and Gemini is not involved.
 
 - **Responses:** students write in any language and the teacher sees responses in the teacher's language, with **Show original** on each. This includes teachers using English.
 - **Reports:** the PDF has English labels and responses exactly as students wrote them.

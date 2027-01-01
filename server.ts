@@ -25,7 +25,7 @@ app.prepare().then(()=>{
   cors:{origin:allowedOrigins,methods:['GET','POST']},
   allowRequest:(req,done)=>done(null,originAllowed(req.headers.origin,req.headers.host,allowedOrigins)),
  });
- const aiAvailable=Boolean(process.env.OPENAI_API_KEY);
+ const aiAvailable=Boolean(process.env.GEMINI_API_KEY);
  function broadcast(code:string){for(const socket of io.sockets.sockets.values()){const c=socket.data.credentials as Credentials|undefined;if(c?.code===code){try{socket.emit('state',store.snapshot(c,aiAvailable));}catch{socket.emit('ended','Your entry was removed or this classroom has ended.');socket.data.credentials=undefined;}}}}
  function bind(socket:Socket,c:Credentials){const old=socket.data.credentials as Credentials|undefined;if(old)store.disconnect(old,socket.id);socket.data.credentials=c;socket.join(c.code);if(old&&old.code!==c.code)broadcast(old.code);broadcast(c.code);}
  io.on('connection',socket=>{

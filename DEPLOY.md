@@ -1,10 +1,10 @@
 # Deploy ensemble++ on Vercel + Supabase
 
-No separate Node host or paid Render plan is required. Supabase Free and Vercel Hobby are subject to their usage limits; OpenAI API usage is billed separately.
+No separate Node host or paid Render plan is required. Supabase Free and Vercel Hobby are subject to their usage limits; Gemini API usage is billed separately.
 
 1. In your Supabase project SQL editor, run `supabase/schema.sql`. The tables have RLS enabled and deny anonymous/client access. Only the server secret can access them.
 2. Import this GitHub repository in Vercel using the Next.js preset.
-3. Add `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, and `SUPABASE_SECRET_KEY` as production environment variables. Add `OPENAI_API_KEY` to enable AI analysis. Never prefix secrets with `NEXT_PUBLIC_`.
+3. Add `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, and `SUPABASE_SECRET_KEY` as production environment variables. Add `GEMINI_API_KEY` to enable AI analysis. Never prefix secrets with `NEXT_PUBLIC_`.
 4. Deploy. The browser fetches only the public URL/key from `/api/classroom`; commands run through protected server-side handlers. Supabase Realtime broadcasts contain invalidation signals only.
 5. Test teacher and student in separate tabs, then export the report before ending the class.
 

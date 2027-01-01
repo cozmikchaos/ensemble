@@ -17,7 +17,7 @@ export const dynamic='force-dynamic';
 const headers={'Cache-Control':'no-store'};
 const name=z.string().trim().min(1,'Please enter a name.').max(60).regex(/^[^\u0000-\u001f\u007f]+$/);
 const credentials=z.object({code:z.string().regex(/^\d{6}$/),token:z.string().regex(/^[a-f0-9]{64}$/),role:z.enum(['teacher','student'])});
-const aiAvailable=()=>Boolean(process.env.OPENAI_API_KEY);
+const aiAvailable=()=>Boolean(process.env.GEMINI_API_KEY);
 const hash=(value:string)=>createHash('sha256').update(value).digest('hex');
 const ready=()=>Boolean(process.env.SUPABASE_URL&&process.env.SUPABASE_SECRET_KEY&&process.env.SUPABASE_PUBLISHABLE_KEY);
 
